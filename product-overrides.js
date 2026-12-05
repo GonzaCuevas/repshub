@@ -309,26 +309,26 @@
       // Determine if it should have DESTACADO badge.
       const isDestacado = product.destacado === true || product.destacado === 'true' || product.destacado === 1;
 
-      card.innerHTML = \`
+      card.innerHTML = `
           <div class="card-img-wrap carousel-container" data-current="0">
-              <img src="\${escapeText(imagenUrl)}" alt="\${nombreEscapado}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-srcs="\${escapeText(fallbackSources)}" data-images="\${imagesJsonEscaped}" class="card-img carousel-img" onerror="handleProductImageError(this)">
-              \${isDestacado ? '<span class="featured-badge">DESTACADO</span>' : ''}
-              \${allImages.length > 1 ? \`
+              <img src="${escapeText(imagenUrl)}" alt="${nombreEscapado}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-srcs="${escapeText(fallbackSources)}" data-images="${imagesJsonEscaped}" class="card-img carousel-img" onerror="handleProductImageError(this)">
+              ${isDestacado ? '<span class="featured-badge">DESTACADO</span>' : ''}
+              ${allImages.length > 1 ? `
               <button class="carousel-btn prev" onclick="changeCarouselImage(event, this, -1)">&#10094;</button>
               <button class="carousel-btn next" onclick="changeCarouselImage(event, this, 1)">&#10095;</button>
               <div class="carousel-dots">
-                  \${allImages.map((_, i) => \`<span class="dot \${i===0?'active':''}"></span>\`).join('')}
+                  ${allImages.map((_, i) => `<span class="dot ${i===0?'active':''}"></span>`).join('')}
               </div>
-              \` : ''}
+              ` : ''}
           </div>
 
           <div class="card-body">
-              <span class="card-cat">\${categoriaEscapada}</span>
-              <h3 class="card-name">\${nombreEscapado}</h3>
-              <div class="card-price price-cny" data-price-cny="\${product.precio_cny || 0}">¥\${product.precio_cny || 0}</div>
+              <span class="card-cat">${categoriaEscapada}</span>
+              <h3 class="card-name">${nombreEscapado}</h3>
+              <div class="card-price price-cny" data-price-cny="${product.precio_cny || 0}">¥${product.precio_cny || 0}</div>
               <a class="card-btn" href="javascript:void(0);" target="_blank" rel="noopener noreferrer" data-agent-link>Ver Producto</a>
           </div>
-      \`;
+      `;
       fragment.appendChild(card);
     }
 
@@ -458,31 +458,35 @@
         // Determine if it should have DESTACADO badge.
         const isDestacado = product.destacado === true || product.destacado === 'true' || product.destacado === 1;
 
-        card.innerHTML = \`
+        card.innerHTML = `
             <div class="card-img-wrap carousel-container" data-current="0">
-                <img src="\${escapeText(imagenUrl)}" alt="\${nombreEscapado}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-srcs="\${escapeText(fallbackSources)}" data-images="\${imagesJsonEscaped}" class="card-img carousel-img" onerror="handleProductImageError(this)">
-                \${isDestacado ? '<span class="featured-badge">DESTACADO</span>' : ''}
-                \${allImages.length > 1 ? \`
+                <img src="${escapeText(imagenUrl)}" alt="${nombreEscapado}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-srcs="${escapeText(fallbackSources)}" data-images="${imagesJsonEscaped}" class="card-img carousel-img" onerror="handleProductImageError(this)">
+                ${isDestacado ? '<span class="featured-badge">DESTACADO</span>' : ''}
+                ${allImages.length > 1 ? `
                 <button class="carousel-btn prev" onclick="changeCarouselImage(event, this, -1)">&#10094;</button>
                 <button class="carousel-btn next" onclick="changeCarouselImage(event, this, 1)">&#10095;</button>
                 <div class="carousel-dots">
-                    \${allImages.map((_, i) => \`<span class="dot \${i===0?'active':''}"></span>\`).join('')}
+                    ${allImages.map((_, i) => `<span class="dot ${i===0?'active':''}"></span>`).join('')}
                 </div>
-                \` : ''}
+                ` : ''}
             </div>
 
             <div class="card-body">
-                <span class="card-cat">\${categoriaEscapada}</span>
-                <h3 class="card-name">\${nombreEscapado}</h3>
-                <div class="card-price price-cny" data-price-cny="\${product.precio_cny || 0}">¥\${product.precio_cny || 0}</div>
+                <span class="card-cat">${categoriaEscapada}</span>
+                <h3 class="card-name">${nombreEscapado}</h3>
+                <div class="card-price price-cny" data-price-cny="${product.precio_cny || 0}">¥${product.precio_cny || 0}</div>
                 <a class="card-btn" href="javascript:void(0);" target="_blank" rel="noopener noreferrer" data-agent-link>Ver Producto</a>
             </div>
-        \`;
+        `;
         fragment.appendChild(card);
       });
 
       featuredGrid.innerHTML = '';
       featuredGrid.appendChild(fragment);
+      // Mostrar las tarjetas (la animacion de entrada nunca se activaba en esta fila y quedaban invisibles)
+      featuredGrid.querySelectorAll('.slide-up').forEach(c => c.classList.add('visible'));
+      featuredGrid.setAttribute('data-featured-state', 'ready');
+      featuredGrid.setAttribute('aria-busy', 'false');
       if (typeof window.updateProductLinks === 'function') {
         window.updateProductLinks();
       }

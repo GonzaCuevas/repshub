@@ -804,7 +804,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'CssBuy': 'images/cssbuy%20logo.png',
         'OOPBuy': 'images/oopbuylogo.png',
         'MuleBuy': '',
-        'LitBuy': 'images/Litbuy_logo.png'
+        'LitBuy': 'images/Litbuy_logo.png',
+        'GoatedBuy': 'images/goatedbuy-logo.svg'
     };
 
     // Toggle panel
@@ -1028,7 +1029,10 @@ function getAgentDisplayName(agentCode) {
         'oopbuy': 'Oopbuy',
         'LitBuy': 'LitBuy',
         'Litbuy': 'LitBuy',
-        'litbuy': 'LitBuy'
+        'litbuy': 'LitBuy',
+        'GoatedBuy': 'GoatedBuy',
+        'Goatedbuy': 'GoatedBuy',
+        'goatedbuy': 'GoatedBuy'
     };
     return agentNames[agentCode] || agentCode;
 }
@@ -1045,11 +1049,11 @@ function extractBaseUrlFromAgentLink(agentLink) {
     // If it's already a base URL, return it directly
     if ((url.includes('weidian.com') || url.includes('1688.com') || url.includes('taobao.com')) &&
         !url.includes('kakobuy.com') && !url.includes('hubbuycn.com') &&
-        !url.includes('mulebuy.com') && !url.includes('cssbuy.com') && !url.includes('oopbuy.com') && !url.includes('litbuy.com')) {
+        !url.includes('mulebuy.com') && !url.includes('cssbuy.com') && !url.includes('oopbuy.com') && !url.includes('litbuy.com') && !url.includes('goatedbuy.com')) {
         return url;
     }
 
-    // KakoBuy: https://www.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7616832901&affcode=gonza
+    // KakoBuy: https://item2.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7616832901&affcode=gonza
     if (url.includes('kakobuy.com')) {
         const urlMatch = url.match(/url=([^&]+)/);
         if (urlMatch && urlMatch[1]) {
@@ -1132,6 +1136,23 @@ function extractBaseUrlFromAgentLink(agentLink) {
         }
     }
 
+    // GoatedBuy: https://goatedbuy.com/goods/detail?channel=taobao&numIid=926634260254&inviteCode=gonza
+    if (url.includes('goatedbuy.com')) {
+        const channelMatch = url.match(/[?&]channel=([^&]+)/i);
+        const idMatch = url.match(/[?&]numIid=(d+)/i);
+        if (channelMatch && idMatch) {
+            const channel = channelMatch[1].toLowerCase();
+            const productId = idMatch[1];
+            if (channel === 'weidian') {
+                return `https://weidian.com/item.html?itemID=${productId}`;
+            } else if (channel === '1688' || channel === 'ali_1688' || channel === 'alibaba') {
+                return `https://detail.1688.com/offer/${productId}.html`;
+            } else if (channel === 'taobao' || channel === 'tmall') {
+                return `https://item.taobao.com/item.htm?id=${productId}`;
+            }
+        }
+    }
+
     // CssBuy: https://www.cssbuy.com/item-698667801968.html
     // Formato: item-{productId}.html
     // Intentar extraer productId del link de CssBuy
@@ -1176,10 +1197,20 @@ function updateProductLinks(selectedAgent) {
         // Obtener source_url del card (link base weidian/1688/taobao)
         let baseUrl = card.getAttribute('data-base-url');
 
+        // Links acortados de KakoBuy (sl.kakobuy.com / ikako.vip): se dejan en el boton y
+        // el interceptor de clics los resuelve y les pone affcode=gonza al abrirlos
+        if (baseUrl && /sl\.kakobuy\.com|ikako\.vip|kakobuy\.com\/share/i.test(baseUrl)) {
+            link.href = baseUrl.trim();
+            const inner = link.querySelector('.rs-btn-magic-text');
+            if (inner) { inner.textContent = `Comprar`; } else { link.textContent = `Ver Producto`; }
+            link.style.opacity = '';
+            link.style.cursor = '';
+            return;
+        }
         // Validar y limpiar baseUrl si es necesario
         if (baseUrl && baseUrl.trim() !== '') {
             // Si es un link de agente, extraer el link base real
-            if (baseUrl.includes('kakobuy.com') || baseUrl.includes('hubbuycn.com') || baseUrl.includes('mulebuy.com') || baseUrl.includes('cssbuy.com') || baseUrl.includes('oopbuy.com') || baseUrl.includes('litbuy.com')) {
+            if (baseUrl.includes('kakobuy.com') || baseUrl.includes('hubbuycn.com') || baseUrl.includes('mulebuy.com') || baseUrl.includes('cssbuy.com') || baseUrl.includes('oopbuy.com') || baseUrl.includes('litbuy.com') || baseUrl.includes('goatedbuy.com')) {
                 const realBaseUrl = extractBaseUrlFromAgentLink(baseUrl);
                 if (realBaseUrl && (realBaseUrl.includes('weidian.com') || realBaseUrl.includes('1688.com') || realBaseUrl.includes('taobao.com'))) {
                     baseUrl = realBaseUrl;
@@ -1682,7 +1713,7 @@ function updateProductPrices(selectedCurrency) {
             if (isNaN(priceCNY)) return;
 
             const formattedPrice = formatPriceFn(priceCNY);
-            priceEl.textContent = `¥${formattedPrice}`;
+            priceEl.textContent = formattedPrice;
         });
     }
 }
@@ -1700,6 +1731,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         applyTheme(savedTheme);
     }
 
+    const currencyOptions = document.querySelectorAll('#prefCurrency .pref-option');
+    const agentOptions = document.querySelectorAll('#prefAgent .pref-option');
     const savedCurrency = localStorage.getItem('selectedCurrency');
     const savedAgent = localStorage.getItem('selectedAgent');
 
@@ -2527,7 +2560,7 @@ function handleProductImageError(imgElement) {
 // Change AFFILIATE_CODE here to update ALL outbound links globally.
 // ====================================================================
 const AFFILIATE_CODE = 'gonza';
-const KAKOBUY_GATEWAY = 'https://www.kakobuy.com/item/details';
+const KAKOBUY_GATEWAY = 'https://item2.kakobuy.com/item/details';
 const FOREIGN_AFFILIATE_PARAMS = [
     'affcode', 'aff_code', 'aff', 'ref', 'referral',
     'inviteCode', 'invite_code', 'invitation_code',
@@ -2967,7 +3000,7 @@ async function convertToAgentLink(baseUrl, agent) {
     let url = baseUrl.trim();
 
     // Si el baseUrl es un link de agente, extraer el link base real
-    if (url.includes('kakobuy.com') || url.includes('hubbuycn.com') || url.includes('mulebuy.com') || url.includes('cssbuy.com') || url.includes('oopbuy.com') || url.includes('litbuy.com')) {
+    if (url.includes('kakobuy.com') || url.includes('hubbuycn.com') || url.includes('mulebuy.com') || url.includes('cssbuy.com') || url.includes('oopbuy.com') || url.includes('litbuy.com') || url.includes('goatedbuy.com')) {
         const extractedBase = extractBaseUrlFromAgentLink(url);
         if (extractedBase && (extractedBase.includes('weidian.com') || extractedBase.includes('1688.com') || extractedBase.includes('taobao.com'))) {
             url = extractedBase;
@@ -3016,9 +3049,9 @@ async function convertToAgentLink(baseUrl, agent) {
         case 'KakoBuy':
         case 'Kakobuy':
         case 'kakobuy':
-            // https://www.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7616832901&affcode=gonza
+            // https://item2.kakobuy.com/item/details?url=https%3A%2F%2Fweidian.com%2Fitem.html%3FitemID%3D7616832901&affcode=gonza
             const encodedUrl = encodeURIComponent(url);
-            return `https://www.kakobuy.com/item/details?url=${encodedUrl}&affcode=gonza`;
+            return `https://item2.kakobuy.com/item/details?url=${encodedUrl}&affcode=gonza`;
 
         case 'CssBuy':
         case 'CSSBuy':
@@ -3061,6 +3094,18 @@ async function convertToAgentLink(baseUrl, agent) {
                 litbuyPlatformId = '0';
             }
             return `https://litbuy.com/product/${litbuyPlatformId}/${productId}?inviteCode=GONZA`;
+
+        case 'GoatedBuy':
+        case 'Goatedbuy':
+        case 'goatedbuy':
+            // https://goatedbuy.com/goods/detail?channel=taobao&numIid=926634260254&inviteCode=gonza
+            let goatedChannel = 'taobao';
+            if (platform === 'WEIDIAN') {
+                goatedChannel = 'weidian';
+            } else if (platform === 'ALI_1688') {
+                goatedChannel = '1688';
+            }
+            return `https://goatedbuy.com/goods/detail?channel=${goatedChannel}&numIid=${productId}&inviteCode=gonza`;
 
         default:
             // Si no coincide con ningún agente, retornar link original
