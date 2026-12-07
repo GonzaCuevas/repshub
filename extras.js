@@ -9,8 +9,8 @@
   const NEW_SECTION_COUNT = 10;
 
   const AGENTS = [
-    { id: 'KakoBuy', name: 'KakoBuy', logo: 'images/kakobuylogo.png' },
     { id: 'GoatedBuy', name: 'GoatedBuy', logo: 'images/goatedbuy-logo.png' },
+    { id: 'KakoBuy', name: 'KakoBuy', logo: 'images/kakobuylogo.png' },
     { id: 'LitBuy', name: 'LitBuy', logo: 'images/Litbuy_logo.png' },
     { id: 'Hubbuy', name: 'Hubbuy', logo: 'hubbuy-logo.png' },
     { id: 'CssBuy', name: 'CssBuy', logo: 'images/cssbuy%20logo.png' },
