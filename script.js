@@ -805,7 +805,7 @@ document.addEventListener('DOMContentLoaded', () => {
         'OOPBuy': 'images/oopbuylogo.png',
         'MuleBuy': '',
         'LitBuy': 'images/Litbuy_logo.png',
-        'GoatedBuy': 'images/goatedbuy-logo.svg'
+        'GoatedBuy': 'images/goatedbuy-logo.png'
     };
 
     // Toggle panel
