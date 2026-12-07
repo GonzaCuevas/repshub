@@ -224,7 +224,7 @@
     .switch-option.active { color: #ffffff; }
     .switch-option img { width: 18px; height: 18px; object-fit: contain; border-radius: 3px; }
     .switch-slider { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: #dc2626; border-radius: 10px; z-index: 1; opacity: 0; pointer-events: none; transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease; box-shadow: 0 2px 10px rgba(220, 38, 38, 0.45); }
-    .agent-quick-switch[data-active="LitBuy"] .switch-slider { opacity: 1; transform: translateX(0); }
+    .agent-quick-switch[data-active="GoatedBuy"] .switch-slider { opacity: 1; transform: translateX(0); }
     .agent-quick-switch[data-active="KakoBuy"] .switch-slider { opacity: 1; transform: translateX(100%); }
 
     /* ===== DISCORD FLOATING BUTTON ===== */
@@ -760,8 +760,23 @@
 
                 <!-- Agent Promo Carousel -->
                 <div class="rs-promo-carousel" id="rsPromoCarousel">
-                    <!-- Card 1: KakoBuy -->
+                    <!-- Card 1: GoatedBuy -->
                     <div class="rs-promo-card active">
+                        <div class="rs-promo-header">
+                            <div class="rs-promo-brand">
+                                <img src="images/goatedbuy-logo.svg" alt="GoatedBuy" class="rs-promo-logo">
+                                <div>
+                                    <div class="rs-promo-name">GOATEDBUY</div>
+                                    <div class="rs-promo-sub">Agente nuevo</div>
+                                </div>
+                            </div>
+                            <span class="rs-promo-badge rs-promo-badge-recommended">RECOMENDADO</span>
+                        </div>
+                        <p class="rs-promo-desc">Registrate con el código de invitación <strong>"gonza"</strong> y comprá de Taobao, Weidian y 1688.</p>
+                        <a href="https://goatedbuy.com/client/register?inviteCode=gonza" target="_blank" rel="noopener noreferrer" class="rs-promo-cta">REGISTRARME</a>
+                    </div>
+                    <!-- Card 2: KakoBuy -->
+                    <div class="rs-promo-card">
                         <div class="rs-promo-header">
                             <div class="rs-promo-brand">
                                 <img src="images/kakobuylogo.png" alt="KakoBuy" class="rs-promo-logo">
@@ -774,21 +789,6 @@
                         </div>
                         <p class="rs-promo-desc">Obtén $410 en cupones + $15 extra con el código <strong>"gonza"</strong></p>
                         <a href="https://ikako.vip/r/gonza" target="_blank" rel="noopener noreferrer" class="rs-promo-cta">RECLAMAR</a>
-                    </div>
-                    <!-- Card 2: GoatedBuy -->
-                    <div class="rs-promo-card">
-                        <div class="rs-promo-header">
-                            <div class="rs-promo-brand">
-                                <img src="images/goatedbuy-logo.svg" alt="GoatedBuy" class="rs-promo-logo">
-                                <div>
-                                    <div class="rs-promo-name">GOATEDBUY</div>
-                                    <div class="rs-promo-sub">Agente nuevo</div>
-                                </div>
-                            </div>
-                            <span class="rs-promo-badge rs-promo-badge-verified">NUEVO</span>
-                        </div>
-                        <p class="rs-promo-desc">Registrate con el código de invitación <strong>"gonza"</strong> y comprá de Taobao, Weidian y 1688.</p>
-                        <a href="https://goatedbuy.com/client/register?inviteCode=gonza" target="_blank" rel="noopener noreferrer" class="rs-promo-cta">REGISTRARME</a>
                     </div>
                     <!-- Card 3: Discord -->
                     <div class="rs-promo-card">
@@ -883,9 +883,9 @@
             <div class="switch-tooltip">Agente Rápido</div>
             <div class="agent-quick-switch" data-active="">
                 <div class="switch-slider"></div>
-                <button class="switch-option" data-agent="LitBuy" aria-label="Seleccionar LitBuy">
-                    <img src="images/Litbuy_logo.png" alt="LitBuy">
-                    <span>Lit</span>
+                <button class="switch-option" data-agent="GoatedBuy" aria-label="Seleccionar GoatedBuy">
+                    <img src="images/goatedbuy-logo.svg" alt="GoatedBuy">
+                    <span>Goated</span>
                 </button>
                 <button class="switch-option" data-agent="KakoBuy" aria-label="Seleccionar KakoBuy">
                     <img src="images/kakobuylogo.png" alt="KakoBuy">
@@ -918,8 +918,8 @@
                 <button class="pref-row" data-pref-target="prefAgent">
                     <span class="pref-row-label">Agent</span>
                     <span class="pref-row-value">
-                        <img id="currentAgentIcon" src="images/kakobuylogo.png" style="width:16px;height:16px;border-radius:2px;object-fit:contain;">
-                        <span id="currentAgentLabel">KakoBuy</span>
+                        <img id="currentAgentIcon" src="images/goatedbuy-logo.svg" style="width:16px;height:16px;border-radius:2px;object-fit:contain;">
+                        <span id="currentAgentLabel">GoatedBuy</span>
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
                     </span>
                 </button>
@@ -940,9 +940,9 @@
             <!-- Agent sub-panel -->
             <div class="pref-sub" id="prefAgent">
                 <button class="pref-back" data-pref-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg> Agent</button>
+                <button class="pref-option active" data-agent="GoatedBuy"><span><img src="images/goatedbuy-logo.svg" class="pref-agent-icon"> GoatedBuy</span><svg class="pref-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
                 <button class="pref-option" data-agent="LitBuy"><span><img src="images/Litbuy_logo.png" class="pref-agent-icon"> LitBuy</span><svg class="pref-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
-                <button class="pref-option" data-agent="GoatedBuy"><span><img src="images/goatedbuy-logo.svg" class="pref-agent-icon"> GoatedBuy</span><svg class="pref-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
-                <button class="pref-option active" data-agent="KakoBuy"><span><img src="images/kakobuylogo.png" class="pref-agent-icon"> KakoBuy</span><svg class="pref-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
+                <button class="pref-option" data-agent="KakoBuy"><span><img src="images/kakobuylogo.png" class="pref-agent-icon"> KakoBuy</span><svg class="pref-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
                 <button class="pref-option" data-agent="Hubbuy"><span><img src="hubbuy-logo.png" class="pref-agent-icon"> Hubbuy</span><svg class="pref-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
                 <button class="pref-option" data-agent="MuleBuy"><span><span class="pref-agent-icon" style="background:#16a34a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;">M</span> MuleBuy</span><svg class="pref-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
                 <button class="pref-option" data-agent="CssBuy"><span><img src="images/cssbuy%20logo.png" class="pref-agent-icon"> CssBuy</span><svg class="pref-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></button>
@@ -970,7 +970,7 @@
         <div class="rs-footer-bottom"><p>&copy; 2026 RepsHub. Todos los derechos reservados.</p></div>
     </div></footer>
 
-    <script src="script.js?v=9101"></script>
+    <script src="script.js?v=9102"></script>
     <script src="product-overrides.js?v=9100"></script>
 
     <!-- Promo Carousel Logic -->
@@ -1023,7 +1023,7 @@
         }
     });
     </script>
-    <script src="extras.js?v=2"></script>
+    <script src="extras.js?v=3"></script>
 </body>
 </html>
 

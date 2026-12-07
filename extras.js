@@ -33,7 +33,7 @@
   }
 
   function getSelectedAgent() {
-    return localStorage.getItem('selectedAgent') || 'KakoBuy';
+    return localStorage.getItem('selectedAgent') || 'GoatedBuy';
   }
 
   function getBaseUrl(sourceUrl) {

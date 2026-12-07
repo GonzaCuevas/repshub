@@ -930,7 +930,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Restore saved preferences on load
     const savedTheme = localStorage.getItem('selectedTheme') || 'dark';
     const savedCurrency = localStorage.getItem('selectedCurrency') || 'CNY';
-    const savedAgent = localStorage.getItem('selectedAgent') || 'KakoBuy';
+    const savedAgent = localStorage.getItem('selectedAgent') || 'GoatedBuy';
 
     if (savedTheme) {
         const tLabel = document.getElementById('currentThemeLabel');
@@ -1173,7 +1173,7 @@ function updateProductLinks(selectedAgent) {
     if (!selectedAgent) {
         selectedAgent = localStorage.getItem('selectedAgent') ||
             document.querySelector('.agent-option.active')?.getAttribute('data-agent') ||
-            'KakoBuy';
+            'GoatedBuy';
     }
 
     // Get the display name of the agent
@@ -1760,8 +1760,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
     } else {
-        // Default to KakoBuy if no saved preference
-        const defaultAgent = 'KakoBuy';
+        // Default to GoatedBuy if no saved preference
+        const defaultAgent = 'GoatedBuy';
         // Update links if we're on a page with products
         if (document.querySelectorAll('a[data-agent-link]').length > 0) {
             updateProductLinks(defaultAgent);
